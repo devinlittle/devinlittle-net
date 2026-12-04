@@ -18,15 +18,10 @@ use crate::util::secrets::SECRETS;
     fields(crypto.algorithm = "argon2id")
 )]
 pub fn hash_password(password: String) -> Result<String, StatusCode> {
-    let salt = &SECRETS.hash_secret;
-    let salt = SaltString::from_b64(salt)
-        .expect("SaltString initilization")
-        .to_salt();
-
     let argon2 = Argon2::default();
 
     let password_hash = argon2
-        .hash_password_with_salt(password.as_bytes(), &salt)
+        .hash_password(password.as_bytes())
         .map_err(|err| {
             tracing::error!(error = %err, "Cryptographic failure processing password hash");
             StatusCode::INTERNAL_SERVER_ERROR
