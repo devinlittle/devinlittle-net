@@ -546,20 +546,26 @@
     <div class="mode-bar">
       <button
         class:active={!isScientific}
-        onclick={() => (isScientific = false)}>basic</button
+        onclick={() => (isScientific = false)}
       >
-      <button class:active={isScientific} onclick={() => (isScientific = true)}
-        >scientific</button
-      >
+        basic
+      </button>
+      <button class:active={isScientific} onclick={() => (isScientific = true)}>
+        scientific
+      </button>
       {#if isScientific}
         <button
           class:active={angleMode === "deg"}
-          onclick={() => (angleMode = "deg")}>deg</button
+          onclick={() => (angleMode = "deg")}
         >
+          deg
+        </button>
         <button
           class:active={angleMode === "rad"}
-          onclick={() => (angleMode = "rad")}>rad</button
+          onclick={() => (angleMode = "rad")}
         >
+          rad
+        </button>
       {/if}
     </div>
 
@@ -586,13 +592,17 @@
         <button
           onclick={() => {
             press("(");
-          }}>(</button
+          }}
         >
+          (
+        </button>
         <button
           onclick={() => {
             press(")");
-          }}>)</button
+          }}
         >
+          )
+        </button>
         <button onclick={() => pressOp("**")}>xʸ</button>
       </div>
       <div class="mem-bar">
@@ -640,8 +650,10 @@
     onclick={() => {
       showAdmin = false;
       openWindows = [];
-    }}>✕ close admin</button
+    }}
   >
+    ✕ close admin
+  </button>
 
   {#each openWindows as winId, i (winId)}
     <div
@@ -677,7 +689,7 @@
             {@const u = users.find((x) => x.id === selectedUser)}
             <div class="user-detail">
               <p class="section-label">roles</p>
-              {#each ["global", "gradegetter", "smalltalk", "podcastschoolproject"] as svc}
+              {#each ["global", "gradegetter", "smalltalk", "podcastschoolproject", "anklemonitor"] as svc}
                 <div class="role-row">
                   <span class="svc-name">{svc}</span>
                   <select
@@ -706,14 +718,14 @@
                   class="act-btn"
                   onclick={() => deauthUser(selectedUser)}
                 >
-                  deauth</button
-                >
+                  deauth
+                </button>
                 <button
                   class="act-btn"
                   onclick={() => deleteUser(selectedUser)}
                 >
-                  delete user</button
-                >
+                  delete user
+                </button>
 
                 <!--><button
                   class="act-btn warn"
@@ -736,12 +748,12 @@
       {#if winId === "jwt"}
         <div class="win-body">
           <div class="jwt-pill">
-            <span class="role-badge"
-              >{getRole(decodedJwt?.roles, "global")}</span
-            >
-            <span class="exp-badge"
-              >exp {new Date(decodedJwt?.exp * 1000).toLocaleTimeString()}</span
-            >
+            <span class="role-badge">
+              {getRole(decodedJwt?.roles, "global")}
+            </span>
+            <span class="exp-badge">
+              exp {new Date(decodedJwt?.exp * 1000).toLocaleTimeString()}
+            </span>
           </div>
           <pre>{JSON.stringify(decodedJwt, null, 2)}</pre>
         </div>
@@ -757,11 +769,10 @@
           <textarea
             placeholder="Write your announcement..."
             bind:value={announceContent}
-            rows="4"
-          ></textarea>
-          <button class="send-btn" onclick={sendGlobalAnnouncement}
-            >Send Globaly</button
-          >
+            rows="4"></textarea>
+          <button class="send-btn" onclick={sendGlobalAnnouncement}>
+            Send Globaly
+          </button>
         </div>
       {/if}
 
@@ -792,8 +803,10 @@
               {/each}
               <button
                 class="add-btn"
-                onclick={() => (show_search = !show_search)}>+ add</button
+                onclick={() => (show_search = !show_search)}
               >
+                + add
+              </button>
             </div>
           </div>
 
@@ -821,8 +834,9 @@
                     </div>
                     <div class="user-info">
                       <span class="user-name">{user.username}</span>
-                      {#if user.bio}<span class="user-bio">{user.bio}</span
-                        >{/if}
+                      {#if user.bio}<span class="user-bio">
+                          {user.bio}
+                        </span>{/if}
                     </div>
                   </button>
                 {/each}
@@ -843,8 +857,7 @@
           <textarea
             bind:value={body}
             placeholder="write your message..."
-            rows="4"
-          ></textarea>
+            rows="4"></textarea>
 
           <button class="send-btn" onclick={sendAnnounceUser}>send</button>
         </div>
