@@ -37,7 +37,6 @@ tower = "0.5.3"
 utoipa = {version = "6.0.0", features = ["axum_extras", "uuid", "chrono"]}
 utoipa-scalar = {version = "0.4.0", features = ["axum"]}
 rustls = { version = "0.23.45", default-features = false, features = ["aws_lc_rs"] }
-rustls-webpki = { version = "0.103.15", default-features = false, features = ["aws-lc-rs"] }
 aws-lc-rs = "1.18.1"
 openssl = { version = "0.10.81", features = ["vendored"] }
 curl = {version = "0.4.50", features = ["rustls"]}

@@ -1,4 +1,5 @@
 use self::WsError::*;
+use crate::CoreError;
 use crate::auth::AUTH_STATE;
 use crate::fs::GLOBAL_CONFIG;
 use crate::fs::GLOBAL_SECRETS;
@@ -8,7 +9,6 @@ use crate::structs::Bootstrap;
 use crate::structs::Namespaces;
 use crate::structs::{GradeGetterPayload, NanoPassPayload, NotificationMessage};
 use crate::ws::SocketStates::{Connected, Connecting, Disconnected};
-use crate::CoreError;
 
 use anyhow::Result;
 use futures_util::{SinkExt, StreamExt};
@@ -17,8 +17,8 @@ use std::sync::{LazyLock, Mutex};
 use thiserror::Error;
 use tokio::task::JoinHandle;
 use tokio_tungstenite::connect_async;
-use tokio_tungstenite::tungstenite::client::IntoClientRequest;
 use tokio_tungstenite::tungstenite::Message;
+use tokio_tungstenite::tungstenite::client::IntoClientRequest;
 
 #[derive(Error, Debug)]
 pub enum WsError {
@@ -64,6 +64,7 @@ pub fn handle_message(msg: IncomingMessage) -> Result<(), CoreError> {
         }
         Namespaces::SmallTalkKeySync => (),
         Namespaces::SmallTalkNotes => (),
+        Namespaces::Face => (),
     }
     Ok(())
 }

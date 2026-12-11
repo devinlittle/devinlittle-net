@@ -3,14 +3,14 @@ use base64::prelude::*;
 use std::{net::SocketAddr, sync::Arc};
 use tokio::sync::mpsc;
 use tokio_stream::wrappers::ReceiverStream;
-use tonic::{async_trait, transport::Server, Response, Status, Streaming};
+use tonic::{Response, Status, Streaming, async_trait, transport::Server};
 use tracing::info;
 
-use crate::grpc::basic_auth::basic_auth_for_grpc;
 use crate::AppState;
+use crate::grpc::basic_auth::basic_auth_for_grpc;
 use ankle_face_protocol::ankleface::{
-    ankle_face_server::{AnkleFace, AnkleFaceServer},
     Event,
+    ankle_face_server::{AnkleFace, AnkleFaceServer},
 };
 
 pub mod basic_auth;
@@ -97,7 +97,7 @@ pub async fn serve_face(app_state: Arc<AppState>, host_on: &str) -> Result<()> {
 
     let face_service = AnkleFaceServer::new(FaceService::new(app_state));
 
-    info!("Listening GRPC Server on {}", host_on.ip());
+    info!("Listening GRPC Server on {}", host_on);
 
     Server::builder()
         .add_service(reflection_service)

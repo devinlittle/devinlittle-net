@@ -5,7 +5,15 @@ variable "GIT_COMMIT_HASH" {
 }
 
 group "default" {
-    targets = ["auth_backend", "gradegetter", "gradegetter_backend", "nanopass_backend", "notification_backend", "service_connector", "face_backend"]
+    targets = [
+      "auth_backend",
+      #"gradegetter",
+      #"gradegetter_backend",
+      "nanopass_backend",
+      "notification_backend",
+      "service_connector",
+      "face_backend"
+    ]
 }
 
 target "settings" {
@@ -22,17 +30,17 @@ target "auth_backend" {
     tags = ["${REGISTRY}/auth_backend:${TAG}"]
 }
 
-target "gradegetter" {
-    inherits = ["settings"]
-    dockerfile = "./services/gradegetter/Dockerfile.gradegetter"
-    tags = ["${REGISTRY}/gradegetter:${TAG}"]
-}
+#target "gradegetter" {
+#    inherits = ["settings"]
+#    dockerfile = "./services/gradegetter/Dockerfile.gradegetter"
+#    tags = ["${REGISTRY}/gradegetter:${TAG}"]
+#}
 
-target "gradegetter_backend" {
-    inherits = ["settings"]
-    dockerfile = "./services/gradegetter/Dockerfile.gradegetter_backend"
-    tags = ["${REGISTRY}/gradegetter_backend:${TAG}"]
-}
+#target "gradegetter_backend" {
+#    inherits = ["settings"]
+#    dockerfile = "./services/gradegetter/Dockerfile.gradegetter_backend"
+#    tags = ["${REGISTRY}/gradegetter_backend:${TAG}"]
+#}
 
 target "nanopass_backend" {
     inherits = ["settings"]
