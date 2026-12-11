@@ -12,6 +12,7 @@ logs/
 
 # OS Specific
 .DS_STORE
+.direnv
 
 # Rust Stuff
 **/*.rs.bk
