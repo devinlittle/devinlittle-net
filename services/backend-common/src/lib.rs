@@ -88,7 +88,7 @@ pub enum ServiceName {
     #[serde(alias = "PodcastSchoolProject")]
     /// This can be used in the client
     PodcastSchoolProject,
-    ///This can be used in the client
+    /// This can be used in the client
     #[serde(alias = "AnkleMonitor")]
     AnkleMonitor,
     /// This can NOT be used in the client
@@ -109,6 +109,10 @@ pub enum UserRole {
 impl UserRole {
     pub fn is_admin(&self) -> bool {
         matches!(self, Self::Devin | Self::Owen)
+    }
+
+    pub fn is_trusted(&self) -> bool {
+        matches!(self, Self::Devin | Self::Owen | Self::Trusted)
     }
 }
 
