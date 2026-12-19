@@ -69,5 +69,5 @@ target "service_connector" {
 target "face_backend" {
     inherits = ["settings"]
     dockerfile = "./services/face_backend/Dockerfile"
-    tags = ["${REGISTRY}/service_connector:${TAG}"]
+    tags = ["${REGISTRY}/face_backend:${TAG}"]
 }
