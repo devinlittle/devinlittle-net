@@ -6,11 +6,11 @@
       url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
-
   };
 
   outputs =
     {
+      self,
       nixpkgs-unstable,
       rust-overlay,
       ...
@@ -23,6 +23,38 @@
       forAllDevSystems = nixpkgs-unstable.lib.genAttrs devSystems;
     in
     {
+
+      overlays.default =
+        final: prev:
+        let
+          unstablePkgs = import nixpkgs-unstable {
+            localSystem = final.stdenv.buildPlatform.system;
+            crossSystem = final.stdenv.hostPlatform.system;
+          };
+
+          rawRev = self.rev or self.dirtyRev or "unknown-build";
+          gitHash = if rawRev == "unknown-build" then rawRev else builtins.substring 0 12 rawRev;
+        in
+        {
+          website = unstablePkgs.callPackage ./frontend/website {
+            inherit gitHash;
+          };
+        };
+
+      packages = nixpkgs-unstable.lib.recursiveUpdate (forAllDevSystems (
+        system:
+        let
+          pkgs = import nixpkgs-unstable {
+            inherit system;
+            overlays = [ self.overlays.default ];
+          };
+        in
+        {
+          inherit (pkgs) website;
+          default = pkgs.website;
+        }
+      )) { };
+
       devShells = forAllDevSystems (
         system:
         let

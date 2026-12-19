@@ -29,5 +29,7 @@
 .direnv
 /bin
 /target
+rust-toolchain.toml
+rust-toolchain
 LICENSE
 README.md

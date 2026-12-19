@@ -9,10 +9,12 @@ dev_build.sh
 init-db.sh
 **/*.mp4
 logs/
+result
 
 # OS Specific
 .DS_STORE
 .direnv
+.env
 
 # Rust Stuff
 **/*.rs.bk

@@ -6,6 +6,10 @@ import fs from 'fs';
 import { execSync } from 'child_process';
 
 function getGitHash() {
+  if (process.env.GIT_HASH) {
+    return process.env.GIT_HASH;
+  }
+
   try {
     return execSync("git rev-parse --short=12 HEAD").toString().trim();
   } catch {
@@ -46,8 +50,8 @@ export default defineConfig({
   },
   server: {
     https: {
-      key: fs.readFileSync('./certs/localhostTRUE.pem'),
-      cert: fs.readFileSync('./certs/localhostTRUE.crt'),
+      /*      key: fs.readFileSync('./certs/localhostTRUE.pem'),
+            cert: fs.readFileSync('./certs/localhostTRUE.crt'), */
     },
     headers: {
       'Cross-Origin-Opener-Policy': 'same-origin',
